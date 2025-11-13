@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #003C2F;
+  --secondary-color: #96BF47;
+}
+
+.top-icons{
+  @apply flex items-center gap-5
+}
+
+.top-icons div{
+  @apply flex items-center gap-1
+}
+
+.bottom-nav li, nav li{
+  @apply flex items-center justify-between cursor-pointer gap-1
+}
+
+.nav-right{
+  @apply flex items-center justify-end cursor-pointer gap-8
+}
