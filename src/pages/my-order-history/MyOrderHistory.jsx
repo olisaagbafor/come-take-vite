@@ -21,15 +21,18 @@ const MyOrder = ({baseUrl}) => {
 
     const [msg, setMsg] = useState(false)
     const [alertType, setAlertType] = useState('')
+    const [currentPage, setCurrentPage] = useState(1)
+    const [totalPages, setTotalPages] = useState(1)
+    const [totalCount, setTotalCount] = useState(0)
 
     useEffect(() => {
-        getMyShop()
-    },[])
+        getMyShop(currentPage)
+    },[currentPage])
 
-    async function getMyShop(){
+    async function getMyShop(page = 1){
         setDesktopLoader(true)
         setMobileLoader(true)
-        const res = await fetch(`${baseUrl}/seller/dashboard/my-products`,{
+        const res = await fetch(`${baseUrl}/seller/dashboard/my-products?page=${page}`,{
             headers:{
                 Authorization:`Bearer ${user.data[0].access}`,
             }
@@ -40,7 +43,9 @@ const MyOrder = ({baseUrl}) => {
         }
         const data = await res.json()
         setAllMyProducts(data.data)
-        console.log(data.data);
+        setTotalPages(data.total_pages || 1)
+        setTotalCount(data.count || 0)
+        console.log(data);
     }
 
     async function deleteProduct(){
@@ -59,7 +64,7 @@ const MyOrder = ({baseUrl}) => {
             setAlertType('success')
             setMsg('Product deleted successfully')
             setDeleteItem(false)
-            getMyShop()
+            getMyShop(currentPage)
         }
         if(!res.ok){
             setAlertType('error')
@@ -85,7 +90,7 @@ const MyOrder = ({baseUrl}) => {
             setAlertType('success')
             setMsg('Product unlisted successfully')
             setUnlistItem(false)
-            getMyShop()
+            getMyShop(currentPage)
         }
         if(!res.ok){
             setAlertType('error')
@@ -111,7 +116,7 @@ const MyOrder = ({baseUrl}) => {
             setAlertType('success')
             setMsg('Product listed successfully')
             setListItem(false)
-            getMyShop()
+            getMyShop(currentPage)
         }
         if(!res.ok){
             setAlertType('error')
@@ -283,6 +288,66 @@ const MyOrder = ({baseUrl}) => {
                                 </div>
                             ))
                         }
+
+                        {/* Pagination Controls */}
+                        {!desktoploader && !mobileLoader && allMyProducts && allMyProducts.length > 0 && totalPages > 1 && (
+                            <div className='flex items-center justify-center gap-4 mt-8'>
+                                <button 
+                                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                    disabled={currentPage === 1}
+                                    className={`px-4 py-2 rounded-lg ${currentPage === 1 ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-secondary-color text-white hover:bg-opacity-90'}`}
+                                >
+                                    Previous
+                                </button>
+                                
+                                <div className='flex items-center gap-2'>
+                                    {[...Array(totalPages)].map((_, index) => {
+                                        const pageNumber = index + 1;
+                                        // Show first page, last page, current page, and pages around current
+                                        if (
+                                            pageNumber === 1 || 
+                                            pageNumber === totalPages || 
+                                            (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                                        ) {
+                                            return (
+                                                <button
+                                                    key={pageNumber}
+                                                    onClick={() => setCurrentPage(pageNumber)}
+                                                    className={`w-10 h-10 rounded-lg ${
+                                                        currentPage === pageNumber 
+                                                            ? 'bg-secondary-color text-white' 
+                                                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                                    }`}
+                                                >
+                                                    {pageNumber}
+                                                </button>
+                                            );
+                                        } else if (
+                                            pageNumber === currentPage - 2 || 
+                                            pageNumber === currentPage + 2
+                                        ) {
+                                            return <span key={pageNumber} className='text-gray-400'>...</span>;
+                                        }
+                                        return null;
+                                    })}
+                                </div>
+
+                                <button 
+                                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                    disabled={currentPage === totalPages}
+                                    className={`px-4 py-2 rounded-lg ${currentPage === totalPages ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-secondary-color text-white hover:bg-opacity-90'}`}
+                                >
+                                    Next
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Product Count Info */}
+                        {!desktoploader && !mobileLoader && allMyProducts && allMyProducts.length > 0 && (
+                            <div className='text-center mt-4 text-gray-600 text-sm'>
+                                Showing {((currentPage - 1) * 20) + 1} - {Math.min(currentPage * 20, totalCount)} of {totalCount} products
+                            </div>
+                        )}
                 </div>
             </div>
         </div>
