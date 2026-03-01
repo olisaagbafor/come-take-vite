@@ -76,7 +76,7 @@
 }
 
 .swiper-button-prev {
-  background-image: url(./assets/arrow-left-s-line.svg);
+  background-image: url(./assets/arrow-left.svg);
   background-repeat: no-repeat;
   background-position: center;
   border-radius: 50px;
@@ -90,31 +90,6 @@
   background-color: #ffffff;
 }
 
-#home .owl-dots{
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  width: 30%;
-  bottom: -30px;
-  left: 50%;
-  right: 50%;
-  transform: translate(-50%, -50%);
-  /* background-color: red; */
-  padding: 1rem;
-  z-index: 999;
-}
-
-#home.owl-carousel .owl-dots button.owl-dot{
-  padding: 5px !important;
-  background-color: rgb(31 41 55 / 0.5);
-  border-radius: 50px;
-}
-
-.owl-carousel .owl-dots button.owl-dot.active{
-  background-color: rgba(0, 0, 0, 0.797) !important;
-}
 
 .slick-arrow .slick-next, .slick-arrow .slick-prev{
   background: red !important;
@@ -162,25 +137,6 @@
   transition: .5s;
 }
 
-.owl-carousel .owl-nav button.owl-next{
-  margin-right: 10px;
-  margin-top: 12px;
-}
-
-.owl-carousel .owl-nav button.owl-prev{
-  margin-left: 10px;
-  margin-top: 12px;
-}
-
-#body .owl-carousel .owl-nav button.owl-next{
-  margin-right: -18px;
-  margin-top: -42px;
-}
-
-#body .owl-carousel .owl-nav button.owl-prev{
-  margin-left: -18px;
-  margin-top: -42px;
-}
 
 .category-section p{
   font-size: 18px;
@@ -237,67 +193,7 @@
   background-color: #fff;
 }
 
-.owl-nav{
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-}
 
-.owl-next{
-  position: absolute;
-  top: 40%;
-  right: 0;
-  font-size: 25px !important;
-  color: #2f2f2f !important;
-  font-size: 30px !important;
-}
-
-.owl-prev{
-  position: absolute;
-  top: 40%;
-  left: 0;
-  font-size: 25px !important;
-  color: #2f2f2f !important;
-  font-size: 30px !important;
-}
-
-.owl-prev i, .owl-next i{
-  padding: 5px !important;
-  background-color: rgb(31 41 55 / 0.3) !important;
-  border-radius: 50px;
-}
-
-.owl-next,.owl-prev {
-  opacity: 1;
-}
-
-
-.owl-carousel:hover .owl-prev, .owl-carousel:hover .owl-next {
-  opacity: 1 !important;
-  transition: .7s;
-}
-
-#owl-demo .owl-item > div img {
-    display: block;
-    width: 100%;
-    height: auto;
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
-    border-radius: 3px;
-    margin-bottom:4px;
-}
-
-.owl-carousel .owl-item img{
-  width: auto !important;
-}
-
-#body .owl-dots{
-  display: none !important;
-}
-
-#owl-demo .owl-item > div {
-    padding: 0px 2px
-}
 
 .product-card .product-tumb{
   border-radius: 20px;
