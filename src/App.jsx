@@ -40,6 +40,7 @@ import PrivacyPolicy from "./pages/privacy-policy/PrivacyPolicy"
 import ReturnPolicy from "./pages/return-policy/ReturnPolicy"
 import TermsOfUse from "./pages/terms-of-use/TermsOfUse"
 import HelpCenter from "./pages/help-center/HelpCenter"
+import AccountDeletion from "./pages/account-deletion/AccountDeletion"
 // import PriavateRoutes from "./utils/PriavateRoutes"
 
 export default function App() {
@@ -129,6 +130,7 @@ export default function App() {
           <Route path="/vtu-service/:service" element={<VtuService baseUrl={baseUrl}/>} />
           <Route path="/my-wallet" element={<MyWallet baseUrl={baseUrl}/>} />
           <Route path="/help-center" element={<HelpCenter baseUrl={baseUrl}/>} />
+          <Route path="/account-deletion" element={<AccountDeletion />} />
           <Route path="/:service/:network" element={<ServicePurchase baseUrl={baseUrl}/>} />
 
         </Routes>

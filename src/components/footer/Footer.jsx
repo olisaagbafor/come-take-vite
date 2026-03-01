@@ -21,6 +21,10 @@ const Footer = () => {
     {
       label:"Return Policy",
       url:"/return-policy"
+    },
+    {
+      label:"Account Deletion",
+      url:"/account-deletion"
     }
   ]
 
